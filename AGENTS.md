@@ -75,6 +75,7 @@ El acceso a datos inyectará el filtro por equipo mediante **Prisma Client Exten
 ## Entrega
 
 - `npm run verify` debe quedar en verde antes de abrir un PR.
+- GitHub Actions ejecuta `npm ci` y `npm run verify` en los PR hacia `dev`. Esto no reemplaza el `verify` local antes de abrir el PR.
 - Los PR apuntan a `dev`, nunca a `main`. **Ningún agente fusiona.**
 - Las migraciones de Prisma van en un PR propio o claramente marcadas en el título.
 - No se guardan secretos en el código. Las variables van en `.env`, que nunca se incluye en un commit.

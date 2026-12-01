@@ -6,14 +6,15 @@ Este documento separa lo que ya existe de lo planificado. Las reglas de trabajo 
 
 El repositorio contiene un esqueleto de Next.js 15 con App Router y TypeScript en modo estricto. La única página es `/`, que muestra el nombre de la aplicación. Todavía no hay endpoints, base de datos, autenticación ni lógica de dominio.
 
-| Ruta     | Contenido actual                                                                |
-| -------- | ------------------------------------------------------------------------------- |
-| `app/`   | Layout raíz y página de inicio.                                                 |
-| `lib/`   | `app-info.ts`, con el nombre de la aplicación. Aquí irán también los servicios. |
-| `tests/` | Pruebas de Vitest.                                                              |
-| `docs/`  | Arquitectura y glosario.                                                        |
+| Ruta       | Contenido actual                                                                |
+| ---------- | ------------------------------------------------------------------------------- |
+| `app/`     | Layout raíz y página de inicio.                                                 |
+| `lib/`     | `app-info.ts`, con el nombre de la aplicación. Aquí irán también los servicios. |
+| `tests/`   | Pruebas de Vitest.                                                              |
+| `docs/`    | Arquitectura y glosario.                                                        |
+| `.github/` | Workflow de GitHub Actions que ejecuta `verify`.                                |
 
-La configuración de las herramientas está en la raíz. `npm run verify` ejecuta typecheck, lint y pruebas.
+La configuración de las herramientas está en la raíz. `npm run verify` ejecuta typecheck, lint y pruebas. GitHub Actions también lo ejecuta, después de `npm ci`, al abrir, actualizar con commits o reabrir un PR hacia `dev`.
 
 ## Flujo planificado
 
@@ -62,4 +63,3 @@ La cuarta decisión deja abierta la elección entre las dos opciones.
 - Crear los servicios y endpoints de tareas, equipos y membresías, con sus pruebas de autorización cruzada.
 - Definir los permisos de cada rol.
 - Crear la lista de tareas por equipo, con filtros por estado y responsable.
-- Configurar la integración continua (CI).
